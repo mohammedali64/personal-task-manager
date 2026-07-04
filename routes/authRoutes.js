@@ -11,6 +11,6 @@ router.post("/register", registerUser);
 
 router.get("/getallusers", getAllUsers);
 
-router.get("/login", loginUser);
+router.post("/login", loginUser);
 
 export default router;
