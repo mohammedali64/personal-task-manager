@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import sequelize from "./config/database.js";
 import authRoutes from "./routes/authRoutes.js";
+import taskRoutes from "./routes/taskRoutes.js";
 import "./models/index.js";
 
 dotenv.config();
@@ -28,8 +29,6 @@ const startServer = async () => {
 
 app.use("/auth", authRoutes);
 
-app.use("/", (req, res) => {
-  res.send("Hello World");
-});
+app.use("/tasks", taskRoutes);
 
 startServer();
