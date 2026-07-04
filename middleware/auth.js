@@ -5,17 +5,17 @@ const authMiddleware = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
-      return res.status(401).json({
-        message: "Authorization Header missing",
-      });
+      const error = new Error("Authorization header missing");
+      error.status = 401;
+      throw error;
     }
 
     const token = authHeader.split(" ")[1];
 
     if (!token) {
-      return res.status(401).json({
-        message: "Token missing",
-      });
+      const error = new Error("Token missing");
+      error.status = 401;
+      throw error;
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -24,9 +24,8 @@ const authMiddleware = (req, res, next) => {
 
     next();
   } catch (error) {
-    return res.status(401).json({
-      message: "Invalid or expired token",
-    });
+    error.status = error.status || 401;
+    next(error);
   }
 };
 

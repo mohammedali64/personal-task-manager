@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import sequelize from "./config/database.js";
 import authRoutes from "./routes/authRoutes.js";
 import taskRoutes from "./routes/taskRoutes.js";
+import errorHandler from "./middleware/errorHandler.js";
 import "./models/index.js";
 
 dotenv.config();
@@ -30,5 +31,13 @@ const startServer = async () => {
 app.use("/auth", authRoutes);
 
 app.use("/tasks", taskRoutes);
+
+app.use((req, res, next) => {
+  const error = new Error("Route not found");
+  error.status = 404;
+  next(error);
+});
+
+app.use(errorHandler);
 
 startServer();

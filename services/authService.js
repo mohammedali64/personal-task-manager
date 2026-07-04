@@ -4,11 +4,20 @@ import jwt from "jsonwebtoken";
 
 export const registerUser = async (userData) => {
   const { username, email, password } = userData;
+
+  if (!username || !email || !password) {
+    const error = new Error("Username, email, and password are required");
+    error.status = 400;
+    throw error;
+  }
+
   const user = await User.findOne({
     where: { email: email },
   });
   if (user) {
-    throw new Error("User Already Exits");
+    const error = new Error("User already exists");
+    error.status = 409;
+    throw error;
   }
   const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -21,17 +30,28 @@ export const registerUser = async (userData) => {
 };
 
 export const loginUser = async (userData) => {
-  const { username, email, password } = userData;
+  const { email, password } = userData;
+
+  if (!email || !password) {
+    const error = new Error("Email and password are required");
+    error.status = 400;
+    throw error;
+  }
+
   const user = await User.findOne({
     where: { email: email },
   });
   if (!user) {
-    throw new Error("Invalid Email or Password");
+    const error = new Error("Invalid email or password");
+    error.status = 401;
+    throw error;
   }
   const isMatch = await bcrypt.compare(password, user.password);
 
   if (!isMatch) {
-    throw new Error("Invalid Email or Password");
+    const error = new Error("Invalid email or password");
+    error.status = 401;
+    throw error;
   }
 
   const token = await generateToken(user);
