@@ -78,6 +78,16 @@ PUT    /tasks/:id
 DELETE /tasks/:id
 ```
 
+Task filters and sorting:
+
+```txt
+GET /tasks?priority=high
+GET /tasks?status=pending
+GET /tasks?dueDateFrom=2026-07-01&dueDateTo=2026-07-31
+GET /tasks?sortBy=dueDate&sortOrder=ascending
+GET /tasks?sortBy=priority&sortOrder=descending
+```
+
 Task routes require an authorization token:
 
 ```txt

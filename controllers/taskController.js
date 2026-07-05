@@ -8,7 +8,7 @@ import {
 
 export const getAllTasks = async (req, res, next) => {
   try {
-    const allTasks = await getAllTasksService(req.user.id);
+    const allTasks = await getAllTasksService(req.user.id, req.query);
     res.status(200).json({
       message: "Fetched All Tasks Successfully",
       tasks: allTasks,
