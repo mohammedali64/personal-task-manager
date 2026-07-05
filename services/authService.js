@@ -56,7 +56,7 @@ export const loginUser = async (userData) => {
 
   const token = await generateToken(user);
 
-  const { password: _, ...userWithoutPassword } = user.toJSON();
+  const { password: _password, ...userWithoutPassword } = user.toJSON();
 
   return {
     token,

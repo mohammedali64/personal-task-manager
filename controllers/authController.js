@@ -8,7 +8,7 @@ export const registerUser = async (req, res, next) => {
   try {
     const user = await registerUserService(req.body);
 
-    const { password, ...userWithoutPassword } = user.toJSON();
+    const { password: _password, ...userWithoutPassword } = user.toJSON();
 
     res.status(201).json({
       message: "User Created Successfully",
