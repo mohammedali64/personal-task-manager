@@ -4,6 +4,13 @@ import taskRoutes from "./taskRoutes.js";
 
 const router = express.Router();
 
+router.get("/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Server is running",
+  });
+});
+
 router.use("/auth", authRoutes);
 router.use("/tasks", taskRoutes);
 
