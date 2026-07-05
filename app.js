@@ -1,8 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
-import sequelize from "./config/database.js";
-import authRoutes from "./routes/authRoutes.js";
-import taskRoutes from "./routes/taskRoutes.js";
+import { connectDatabase } from "./connections/databaseConnection.js";
+import router from "./routes/index.js";
 import errorHandler from "./middleware/errorHandler.js";
 import "./models/index.js";
 
@@ -14,11 +13,7 @@ app.use(express.json());
 
 const startServer = async () => {
   try {
-    await sequelize.authenticate();
-    console.log("Database Connected");
-
-    await sequelize.sync();
-    console.log("Tables Created");
+    await connectDatabase();
 
     app.listen(port, () => {
       console.log(`Listening on port ${port}`);
@@ -28,9 +23,7 @@ const startServer = async () => {
   }
 };
 
-app.use("/auth", authRoutes);
-
-app.use("/tasks", taskRoutes);
+app.use(router);
 
 app.use((req, res, next) => {
   const error = new Error("Route not found");
