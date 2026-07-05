@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import { connectDatabase } from "./connections/databaseConnection.js";
 import router from "./routes/index.js";
 import errorHandler from "./middleware/errorHandler.js";
+import logger, { requestLogger } from "./utils/logger.js";
 import "./models/index.js";
 
 dotenv.config();
@@ -10,16 +11,17 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT;
 app.use(express.json());
+app.use(requestLogger);
 
 const startServer = async () => {
   try {
     await connectDatabase();
 
     app.listen(port, () => {
-      console.log(`Listening on port ${port}`);
+      logger.info(`Listening on port ${port}`);
     });
   } catch (err) {
-    console.error(err);
+    logger.error(err.message);
   }
 };
 

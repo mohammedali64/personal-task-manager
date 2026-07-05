@@ -1,5 +1,6 @@
 import { Sequelize } from "sequelize";
 import databaseConfig from "../config/config.js";
+import logger from "../utils/logger.js";
 
 const config = databaseConfig;
 
@@ -25,10 +26,10 @@ const sequelize = new Sequelize(
 
 export const connectDatabase = async () => {
   await sequelize.authenticate();
-  console.log("Database connected successfully");
+  logger.info("Database connected successfully");
 
   await sequelize.sync();
-  console.log("Database tables synced");
+  logger.info("Database tables synced");
 };
 
 export default sequelize;

@@ -75,7 +75,7 @@ export const generateToken = async (user) => {
       expiresIn: "1d",
     },
   );
-  console.log(token);
+
   return token;
 };
 
