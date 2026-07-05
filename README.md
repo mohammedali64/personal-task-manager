@@ -66,7 +66,6 @@ Auth:
 ```txt
 POST /auth/register
 POST /auth/login
-GET  /auth/getallusers
 ```
 
 Tasks:

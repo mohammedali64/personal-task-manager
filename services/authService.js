@@ -64,7 +64,7 @@ export const loginUser = async (userData) => {
   };
 };
 
-export const generateToken = async (user) => {
+const generateToken = async (user) => {
   const token = jwt.sign(
     {
       id: user.id,
@@ -77,14 +77,4 @@ export const generateToken = async (user) => {
   );
 
   return token;
-};
-
-// export const createUser = async (userData) => {
-//   const user = await User.create(userData);
-//   return user;
-// };
-
-export const getAllUsersData = async () => {
-  const users = await User.findAll();
-  return users;
 };
