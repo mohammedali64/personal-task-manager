@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import { connectDatabase } from "./connections/databaseConnection.js";
 import router from "./routes/index.js";
+import rateLimiter from "./middleware/rateLimiter.js";
 import errorHandler from "./middleware/errorHandler.js";
 import logger, { requestLogger } from "./utils/logger.js";
 import "./models/index.js";
@@ -12,6 +13,7 @@ const app = express();
 const port = process.env.PORT;
 app.use(express.json());
 app.use(requestLogger);
+app.use(rateLimiter);
 
 const startServer = async () => {
   try {
